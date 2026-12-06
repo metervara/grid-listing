@@ -8,8 +8,12 @@ export type GridItem = {
     href?: string;
     group?: string;
 };
-/** Custom card renderer. Return a div with class "block"; layout classes and click handling are applied by the grid. */
-export type RenderCardFn = (item: GridItem) => HTMLDivElement;
+/**
+ * Custom card renderer. Return an element with class "block"; layout classes are
+ * applied by the grid. To make the card navigate, return an `<a class="block">`
+ * with the item's href, as the default card does.
+ */
+export type RenderCardFn = (item: GridItem) => HTMLElement;
 export type GridConfig = {
     gridEl: HTMLElement;
     measureViewportEl?: HTMLElement | null;

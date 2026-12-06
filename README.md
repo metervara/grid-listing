@@ -46,7 +46,7 @@ type GridItem = {
   short?: string;
   tags?: string[];
   thumbnail?: string; // full or relative URL
-  href?: string; // if provided, clicking the card navigates here
+  href?: string; // if provided, the default card is rendered as a link to it
   group?: string;
 };
 ```

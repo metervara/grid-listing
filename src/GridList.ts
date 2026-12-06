@@ -142,11 +142,14 @@ export function createGridList(config: GridConfig) {
     isScrolling = false;
   }
 
-  function createCard(item: GridItem): HTMLDivElement {
+  function createCard(item: GridItem): HTMLElement {
     const title = item.title ?? '';
     const thumbnail = item.thumbnail;
     const tags = (item.tags || []).sort((a, b) => a.localeCompare(b));
-    const card = document.createElement('div');
+    // A card with an href is a real link, so the browser handles cmd/ctrl-click,
+    // middle-click, "Open in new tab", the status-bar URL and keyboard focus.
+    const card = document.createElement(item.href ? 'a' : 'div');
+    if (item.href) (card as HTMLAnchorElement).href = item.href;
     card.className = 'block';
     const titleHtml = title ? `<div class="info"><h3>${title}</h3></div>` : '';
     card.innerHTML = `
@@ -162,12 +165,6 @@ export function createGridList(config: GridConfig) {
         <rect class="dash white" />
       </svg>
     `;
-    if (item.href) {
-      card.addEventListener('click', () => {
-        window.location.href = item.href!;
-      });
-    }
-    
     return card;
   }
 
@@ -292,7 +289,7 @@ export function createGridList(config: GridConfig) {
     const rowSpan = state.height + gap;
     const scrolledRows = Math.round(gridEl.scrollTop / rowSpan);
     const headerAbsoluteRow = scrolledRows + headerRowIndex;
-    const blocks = gridEl.querySelectorAll<HTMLDivElement>('.block');
+    const blocks = gridEl.querySelectorAll<HTMLElement>('.block');
     blocks.forEach(b => {
       const row = parseInt(b.dataset.row || '0', 10);
       if (row < headerAbsoluteRow) {
@@ -304,7 +301,7 @@ export function createGridList(config: GridConfig) {
   }
 
   function fadeOutBlocksThen(callback: () => void) {
-    const blocks = Array.from(gridEl.querySelectorAll<HTMLDivElement>('.block'));
+    const blocks = Array.from(gridEl.querySelectorAll<HTMLElement>('.block'));
     if (blocks.length === 0) { callback(); return; }
 
     if (fadeOutTimer !== null) {

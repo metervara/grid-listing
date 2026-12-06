@@ -80,7 +80,10 @@
 
 .grid-listing > .block {
   position: relative;
+  display: block;
   cursor: pointer;
+  color: inherit;
+  text-decoration: none;
 
   width: var(--block-width);
   height: var(--block-height);
